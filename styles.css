@@ -1,0 +1,360 @@
+/* styles.css (在原有基础上添加或修改) */
+
+/* ... (原有样式) ... */
+body, html, #root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+.game-layout {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.react-flow-wrapper {
+    width: 100%;
+    height: 100%;
+}
+.ui-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.ui-overlay-container > * {
+    pointer-events: auto;
+}
+.status-bar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+    z-index: 10;
+    font-size: 16px;
+    font-weight: bold;
+}
+.mode-switcher {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    padding: 5px;
+    border-radius: 5px;
+    z-index: 10;
+    display: flex;
+    gap: 5px;
+}
+.mode-switcher button {
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    background-color: #444;
+    color: #f0f0f0;
+    border: 1px solid #666;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+.mode-switcher button:hover {
+    background-color: #555;
+}
+.mode-switcher button:disabled {
+    background-color: #007bff;
+    color: white;
+    cursor: not-allowed;
+    border-color: #007bff;
+}
+.bottom-panels {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row; /* 改为横向排列 */
+    justify-content: center; /* 居中 */
+    align-items: flex-end; /* 底部对齐 */
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 10;
+    padding: 5px;
+    gap: 5px;
+}
+.ui-panel {
+    border: 1px solid #444;
+    border-radius: 5px;
+    max-height: 250px; /* 限制最大高度 */
+    overflow-y: auto;   /* 内容超出时滚动 */
+    flex-shrink: 1;
+    min-width: 200px; /* 最小宽度 */
+}
+.panel-header {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 8px;
+    background-color: #333;
+    text-align: center;
+    position: sticky; /* 让标题栏在滚动时固定 */
+    top: 0;
+    z-index: 1;
+}
+.panel-content {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+}
+.card { background: #3a3a3a; border: 1px solid #555; border-radius: 8px; padding: 10px; min-width: 150px; font-size: 14px; text-align: center; cursor: pointer; }
+.card-title { font-weight: bold; margin-bottom: 8px; border-bottom: 1px solid #555; padding-bottom: 5px; }
+.card-content p { margin: 4px 0; font-size: 12px; }
+.draggable-card { cursor: grab; padding: 15px; border: 1px dashed #666; background-color: #2c2c2c; border-radius: 5px; text-align: center; transition: background-color 0.2s; }
+.draggable-card:hover { background-color: #444; }
+.react-flow__node-custom { background: #2b2d42; border: 2px solid #8d99ae; border-radius: 8px; padding: 0; color: #edf2f4; width: 200px; font-size: 12px; text-align: left; }
+.custom-node-header { font-weight: bold; text-align: center; padding: 8px; background-color: rgba(0,0,0,0.2); border-bottom: 1px solid #555; }
+.custom-node-content { padding: 8px; }
+.react-flow__handle { width: 10px; height: 10px; background: #ef233c !important; border-radius: 50%; }
+.react-flow__handle-right { right: -6px; }
+.react-flow__handle-left { left: -6px; }
+.start-menu { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; height: 100%; background: #1e1e1e; gap: 20px;}
+.start-menu h1 { font-size: 3rem; color: #fff;}
+.start-menu button { padding: 15px 30px; font-size: 1.2rem; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; transition: background-color 0.3s;}
+.start-menu button:hover { background-color: #0056b3;}
+.save-slots { background: #2a2a2a; padding: 20px; border-radius: 8px; min-width: 300px;}
+.save-slots h2 { margin-top: 0; text-align: center;}
+.save-slots ul { list-style: none; padding: 0;}
+.save-slots li { padding: 10px; margin: 5px 0; background: #3a3a3a; border-radius: 4px; cursor: pointer;}
+.save-slots li:hover { background: #4a4a4a;}
+
+/* --- 新增样式 for Warehouse & Synthesizer --- */
+.warehouse-item {
+    background: #2c2c2c;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.synthesizer {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    min-width: 350px; /* 保证合成器面板有足够宽度 */
+}
+.synth-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-basis: 120px;
+    flex-shrink: 0;
+}
+.synth-card-list button {
+    padding: 8px 5px;
+    font-size: 12px;
+    background-color: #4f5d75;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.synth-card-list button:disabled {
+    background-color: #2d3142;
+    cursor: default;
+}
+.synth-recipe {
+    flex-grow: 1;
+    background: #252525;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #444;
+}
+.synth-recipe h4, .synth-recipe h5 { 
+    margin-top: 0;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 3px;
+}
+.synth-recipe h5 {
+    margin-top: 10px;
+}
+.synth-recipe ul { padding-left: 20px; margin: 5px 0; }
+.synth-recipe li { margin-bottom: 3px; }
+
+.synth-recipe button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    background-color: #2a9d8f;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.synth-recipe button:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* --- 新增样式 for Node Selector --- */
+.node-control {
+    margin-bottom: 8px;
+}
+.node-control label {
+    margin-right: 5px;
+    font-weight: bold;
+}
+.node-selector {
+    width: calc(100% - 40px);
+    background: #1a1a1a;
+    color: #f0f0f0;
+    border: 1px solid #666;
+    border-radius: 4px;
+    padding: 4px;
+}
+ 
+/* 调整合成器在侧边栏中的布局 */
+.synthesizer {
+    flex-direction: column;
+}
+
+.side-panel-tabs button {
+    flex-grow: 1;
+    padding: 12px 10px;
+    background: #333;
+    color: #ccc;
+    border: none;
+    border-bottom: 2px solid #333;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+.side-panel-tabs button:first-child { border-radius: 6px 0 0 0; }
+.side-panel-tabs button:last-child { border-radius: 0 6px 0 0; border-left: 1px solid #555;}
+ 
+ 
+.side-panel-tabs button.active {
+    background: #444;
+    color: white;
+    border-bottom: 2px solid #00aaff;
+}
+.side-panel-content {
+    padding: 10px;
+    overflow-y: auto;
+}
+.panel-content-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 单列布局 */
+    gap: 8px;
+}
+ 
+
+/* styles.css (新增部分) */
+
+/* --- 新的触发按钮样式 --- */
+.top-right-actions {
+    position: absolute;
+    top: 60px; /* 在状态栏下方 */
+    right: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.action-btn {
+    background: rgba(0, 123, 255, 0.8);
+    backdrop-filter: blur(5px);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%; /* 圆形按钮 */
+    width: 50px;
+    height: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+    background: rgba(0, 100, 220, 0.9);
+}
+
+/* --- 新的弹出窗口 (Modal) 样式 --- */
+.popup-overlay {
+    position: fixed; /* 使用 fixed 确保覆盖整个视口 */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* 确保在最上层 */
+}
+
+.popup-content {
+    background-color: #2a2a2e;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #555;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 600px; /* 限制最大宽度 */
+    max-height: 80vh; /* 限制最大高度 */
+    overflow-y: auto; /* 内容超出时可滚动 */
+    position: relative; /* 用于定位关闭按钮 */
+}
+
+.popup-content h2 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid #555;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.popup-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #555;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popup-close-btn:hover {
+    background: #777;
+}
+
+/* 调整商店在弹窗内的布局 */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 响应式网格 */
+    gap: 15px;
+}
+
+.react-flow__controls-fitview {
+    display: none !important;
+}

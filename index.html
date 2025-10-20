@@ -1,0 +1,25 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    
+    <!-- 关键：添加内容安全策略 (CSP) 来解决 Electron 安全警告 -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self'; 
+        script-src 'self' 'unsafe-eval'; 
+        style-src 'self' 'unsafe-inline';
+    ">
+
+    <title>自动化工厂</title>
+    <!-- 引入我们的CSS文件 -->
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- React 应用将挂载到这个div上 -->
+    <div id="root"></div>
+
+    <!-- 关键：引用 Webpack 打包后的文件 -->
+    <script src="./dist/bundle.js"></script>
+</body>
+</html>
